@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trading Advisor — AI Analysis</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ───── Header ───── -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">📈</span>
+        <span class="logo-text">Trading<span class="logo-accent">Advisor</span></span>
+      </div>
+      <div class="header-badge">Powered by Claude AI</div>
+    </div>
+  </header>
+
+  <!-- ───── Main ───── -->
+  <main class="main">
+
+    <!-- Input Form -->
+    <section class="input-section" id="inputSection">
+      <h1 class="hero-title">AI-Powered Trade Analysis</h1>
+      <p class="hero-subtitle">Enter any asset and let 4 specialized AI agents analyze it for you — in plain English, no jargon.</p>
+
+      <form class="input-form" id="analyzeForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="assetInput">Asset to analyze</label>
+            <input
+              type="text"
+              id="assetInput"
+              class="form-input"
+              placeholder="e.g. Tesla, Gold, EUR/USD, Bitcoin"
+              autocomplete="off"
+              required
+            />
+          </div>
+          <div class="form-group form-group--small">
+            <label class="form-label" for="accountInput">Account size (NOK)</label>
+            <input
+              type="number"
+              id="accountInput"
+              class="form-input"
+              placeholder="e.g. 100000"
+              min="1000"
+              value="100000"
+              required
+            />
+          </div>
+        </div>
+        <button type="submit" class="btn-analyze" id="analyzeBtn">
+          <span class="btn-icon">🔍</span>
+          <span class="btn-text">Analyze Asset</span>
+        </button>
+      </form>
+
+      <div class="example-assets">
+        <span class="example-label">Quick examples:</span>
+        <button class="example-pill" data-asset="Tesla">Tesla</button>
+        <button class="example-pill" data-asset="Gold">Gold</button>
+        <button class="example-pill" data-asset="Bitcoin">Bitcoin</button>
+        <button class="example-pill" data-asset="EUR/USD">EUR/USD</button>
+        <button class="example-pill" data-asset="Apple">Apple</button>
+        <button class="example-pill" data-asset="Oil (WTI)">Oil</button>
+      </div>
+    </section>
+
+    <!-- Agent Progress -->
+    <section class="progress-section hidden" id="progressSection">
+      <h2 class="section-title">Agents Working</h2>
+      <div class="agent-track" id="agentTrack">
+        <div class="agent-step" id="step-1">
+          <div class="step-dot" data-step="1"></div>
+          <div class="step-info">
+            <div class="step-icon">📊</div>
+            <div class="step-details">
+              <div class="step-name">Market Data Agent</div>
+              <div class="step-desc">Live prices &amp; technicals</div>
+            </div>
+            <div class="step-status" id="status-1"></div>
+          </div>
+        </div>
+        <div class="step-line" id="line-1"></div>
+        <div class="agent-step" id="step-2">
+          <div class="step-dot" data-step="2"></div>
+          <div class="step-info">
+            <div class="step-icon">📰</div>
+            <div class="step-details">
+              <div class="step-name">News &amp; Sentiment Agent</div>
+              <div class="step-desc">Headlines &amp; analyst ratings</div>
+            </div>
+            <div class="step-status" id="status-2"></div>
+          </div>
+        </div>
+        <div class="step-line" id="line-2"></div>
+        <div class="agent-step" id="step-3">
+          <div class="step-dot" data-step="3"></div>
+          <div class="step-info">
+            <div class="step-icon">🔍</div>
+            <div class="step-details">
+              <div class="step-name">Analysis Agent</div>
+              <div class="step-desc">Trade setup &amp; price levels</div>
+            </div>
+            <div class="step-status" id="status-3"></div>
+          </div>
+        </div>
+        <div class="step-line" id="line-3"></div>
+        <div class="agent-step" id="step-4">
+          <div class="step-dot" data-step="4"></div>
+          <div class="step-info">
+            <div class="step-icon">🛡️</div>
+            <div class="step-details">
+              <div class="step-name">Risk Manager Agent</div>
+              <div class="step-desc">Position size &amp; verdict</div>
+            </div>
+            <div class="step-status" id="status-4"></div>
+          </div>
+        </div>
+      </div>
+      <div class="progress-message" id="progressMessage"></div>
+    </section>
+
+    <!-- Results -->
+    <section class="results-section hidden" id="resultsSection">
+
+      <!-- Verdict Card (always shown first, prominent) -->
+      <div class="verdict-card" id="verdictCard">
+        <div class="verdict-header">
+          <div class="verdict-asset" id="verdictAsset"></div>
+          <div class="verdict-badge" id="verdictBadge"></div>
+        </div>
+        <div class="verdict-body" id="verdictBody"></div>
+        <div class="verdict-stats" id="verdictStats"></div>
+      </div>
+
+      <!-- Collapsible sections -->
+      <div class="results-grid">
+
+        <!-- Market Data -->
+        <div class="result-card" id="marketCard">
+          <button class="card-toggle" data-target="marketBody">
+            <span class="card-toggle-icon">📊</span>
+            <span class="card-toggle-title">Market Data</span>
+            <span class="card-toggle-subtitle" id="marketSubtitle"></span>
+            <span class="chevron">▼</span>
+          </button>
+          <div class="card-body" id="marketBody"></div>
+        </div>
+
+        <!-- News & Sentiment -->
+        <div class="result-card" id="sentimentCard">
+          <button class="card-toggle" data-target="sentimentBody">
+            <span class="card-toggle-icon">📰</span>
+            <span class="card-toggle-title">News &amp; Sentiment</span>
+            <span class="card-toggle-subtitle" id="sentimentSubtitle"></span>
+            <span class="chevron">▼</span>
+          </button>
+          <div class="card-body" id="sentimentBody"></div>
+        </div>
+
+        <!-- Trade Analysis -->
+        <div class="result-card" id="analysisCard">
+          <button class="card-toggle" data-target="analysisBody">
+            <span class="card-toggle-icon">🔍</span>
+            <span class="card-toggle-title">Trade Analysis</span>
+            <span class="card-toggle-subtitle" id="analysisSubtitle"></span>
+            <span class="chevron">▼</span>
+          </button>
+          <div class="card-body" id="analysisBody"></div>
+        </div>
+
+        <!-- Risk Management -->
+        <div class="result-card" id="riskCard">
+          <button class="card-toggle" data-target="riskBody">
+            <span class="card-toggle-icon">🛡️</span>
+            <span class="card-toggle-title">Risk Management</span>
+            <span class="card-toggle-subtitle" id="riskSubtitle"></span>
+            <span class="chevron">▼</span>
+          </button>
+          <div class="card-body" id="riskBody"></div>
+        </div>
+
+      </div>
+
+      <!-- New analysis button -->
+      <div class="new-analysis-wrap">
+        <button class="btn-new" id="newAnalysisBtn">🔄 Analyze Another Asset</button>
+      </div>
+
+      <!-- Disclaimer -->
+      <div class="disclaimer">
+        ⚠️ <strong>Educational purposes only.</strong> This is AI-generated analysis, not financial advice.
+        Always do your own research and consider speaking with a licensed financial advisor before trading.
+        Trading involves significant risk of loss.
+      </div>
+
+    </section>
+
+    <!-- Error State -->
+    <div class="error-banner hidden" id="errorBanner">
+      <span class="error-icon">⚠️</span>
+      <span class="error-text" id="errorText"></span>
+      <button class="error-dismiss" id="errorDismiss">Dismiss</button>
+    </div>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
